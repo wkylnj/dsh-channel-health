@@ -1,0 +1,21 @@
+# Dependencies and generated archives
+node_modules/
+*.tgz
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+channel-health/
+.DS_Store
+Thumbs.db
+
+# Editor-specific state
+.idea/
+.vscode/

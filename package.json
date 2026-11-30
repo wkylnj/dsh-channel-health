@@ -1,0 +1,34 @@
+{
+  "name": "dsh-channel-health",
+  "version": "0.2.3",
+  "private": true,
+  "type": "module",
+  "description": "Measure DSH model availability, first-token latency, output speed, lmfpd fingerprints and animated pelican SVGs.",
+  "repository": { "type": "git", "url": "git+https://github.com/wkylnj/dsh-channel-health.git" },
+  "homepage": "https://github.com/wkylnj/dsh-channel-health#readme",
+  "bugs": { "url": "https://github.com/wkylnj/dsh-channel-health/issues" },
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "keywords": ["dsh-plugin", "dsh", "llm", "channel-health", "model-monitoring", "opencode", "fingerprint", "svg"],
+  "files": ["index.js", "client.js", "lib", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md"],
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "prepublishOnly": "npm test && npm run check && npm run release:check"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-layout"] }
+  },
+  "dependencies": {
+    "lmfpd": "0.0.1795978588013",
+    "lmfpd-sdk": "0.2.0",
+    "saxes": "6.0.0"
+  }
+}

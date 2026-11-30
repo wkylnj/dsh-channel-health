@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Channel health",
+    "description": "Open Channel health in the DSH sidebar to select providers, models and liveness, first-response, speed, fingerprint or looping pelican SVG checks. Run manually or schedule every 15 minutes to 7 days. Real requests use your selected DSH adapters and may consume quota: one shared basic request, up to three fingerprint requests and one pelican request per model. Results and schedules stay in the active profile's channel-health directory. Includes OpenCode; excludes Qoder, Trae and WorkBuddy families by default. Fingerprints indicate behavioral similarity to a local reference bank; SVG checks validate safety and supported loops, not visual quality."
+  }
+}

@@ -1,0 +1,11 @@
+- insert:
+    - id: dsh-channel-health
+      name: dsh-channel-health
+      config:
+        concurrency: 3
+        timeoutMs: 90000
+        maxTargets: 300
+        excludeProviders:
+          - workbuddy
+          - trae
+          - qoder
