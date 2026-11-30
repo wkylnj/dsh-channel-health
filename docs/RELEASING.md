@@ -39,27 +39,31 @@ GitHub CI 只检查和验证打包，不创建 Release，也不自动发布 npm�
 
 市场使用 [awesome-dsh-plugin 目录](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，不是向市场应用本身提交插件代码。提交前重新阅读上游 [贡献规范](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，以当前规则为准。
 
-当前规则要求可用的公共仓库、正确的 DSH bundle 声明、`dsh-plugin` topic、持续维护，并要求仓库至少创建 1 天。新仓库不应立即重复提交。
+当前规则要点（以贡献规范原文为准）：
 
-在目录仓库中新建 `data/plugins/<owner>__<repo>.yml`。本插件适合 `model` 分类。以下只是结构示意，**不是可直接提交的条目**：
+- 一个 PR 只新增一个条目文件，路径为 `data/plugins/<owner>__<repo>.yml`，文件名必须与 `url` 推出的 slug 一致。
+- 必填 `url`、`name`、`category`、`description.en`；`description.zh` 可选。描述单行、只写功能，结尾用句号，不含营销词。
+- YAML 内不要写注释，也不要手写 `npm:` 字段（映射由 registry 自动采集，写了会被校验拒绝）。
+- 自动检查：`dsh.bundle` 声明、仓库创建满 1 天、条目数 ≤ 3、`awesome-lint` 与站点构建。
+- 可选 `icon` 必须是 GitHub 托管的栅格图；`icon.svg` 只是包内图标，不能直接用作市场图标。
+- 可选 `tarball` 必须是 GitHub Release 托管的 `.tgz`，建议钉住 tag。
+
+本插件的条目内容（分类取 `model`）：
 
 ```yaml
-url: https://github.com/<owner>/<repo>
-name: <owner>/<repo>
+url: https://github.com/wkylnj/dsh-channel-health
+name: wkylnj/dsh-channel-health
 category: model
 description:
-  en: Batch-check DSH model channels for availability, latency, speed, behavioral fingerprints and unscored animated pelican SVGs.
-  zh: 批量检测 DSH 模型渠道的存活、首响应、速度与行为指纹，支持不评分的鹈鹕 SVG 动画对比和定期测活。
+  en: Check DSH model channels for availability, first-token latency, output speed, lmfpd fingerprints and unscored animated pelican SVGs.
+  zh: 检测 DSH 模型渠道的存活、首响应、输出速度、lmfpd 指纹和不评分的鹈鹕 SVG 动画。
 ```
 
 提交前注意：
 
-- 替换真实 owner/repo，保持文件名、`url`、`name` 一致；YAML 不加注释，描述保持单行。
-- npm 字段不是条目要求。后续 npm 发布后，由准确的 `package.json.repository` 关联；不要声称已经发布。
-- 可选 `tarball` 必须指向可安装的公开 `.tgz`；推荐版本固定的 Release 地址。没有 npm 时，应先验证所选源码或 Release 分发方式在市场中可以安装。
-- 可选市场图标只接受规则支持的栅格图片；本项目的 `icon.svg` 是 DSH 包内图标，不直接作为市场图标字段。
+- 仓库创建于 2026-11-30 03:27 UTC，1 天门槛通过后才能提交（约 2026-12-01 03:27 UTC 之后）。
+- 不修改目录仓库自动生成的 README；如需本地预览，可运行目录仓库的 `node scripts/generate-readme.mjs` 做与 CI 相同的条目校验。
 - 如增加截图，应使用实际 DSH 面板截图，脱敏后提交到自己的仓库，按上游 `screenshots.json` 规则声明。不要把示意图或历史空白页冒充当前功能截图。
-- 不修改目录仓库自动生成的 README。运行其贡献规范要求的验证，再提交 PR。
 
 PR 说明应包含功能摘要、实际测试的 DSH 版本、安装方式和验证结果。审核及合并由目录维护者决定，不能保证收录时间。
 
