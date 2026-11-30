@@ -6,7 +6,7 @@
 
 Channel health adds a native **测活 / Channel health** panel to DSH. Select providers, models and checks, run them together, and watch new results rise to the top. It reuses DSH's registered model adapters, including OpenCode, custom providers and official providers.
 
-Source repository: [wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health). **The project license has not been selected; no license to reuse the code has been granted. Please wait for a license before reusing it.**
+Source repository: [wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health), released under the [MIT license](LICENSE).
 
 ## Five ways to inspect a channel
 

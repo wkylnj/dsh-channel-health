@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Measure DSH model availability, first-token latency, output speed, lmfpd fingerprints and animated pelican SVGs.",
+  "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/wkylnj/dsh-channel-health.git" },
   "homepage": "https://github.com/wkylnj/dsh-channel-health#readme",
   "bugs": { "url": "https://github.com/wkylnj/dsh-channel-health/issues" },
@@ -15,7 +16,7 @@
     "./icon": "./icon.svg"
   },
   "keywords": ["dsh-plugin", "dsh", "llm", "channel-health", "model-monitoring", "opencode", "fingerprint", "svg"],
-  "files": ["index.js", "client.js", "lib", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md"],
+  "files": ["index.js", "client.js", "lib", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"],
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.mjs",

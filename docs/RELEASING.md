@@ -5,14 +5,14 @@
 ## 当前状态
 
 - 插件功能版本为 `0.2.3`；当前公开仓库为 [wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health)。
-- 许可证尚未由维护者选择，因此仓库暂不提供 `LICENSE` 文件，也不声明 SPDX 许可；公开源码不等于授予复用许可。
+- 项目采用 MIT 许可证：仓库包含完整的 `LICENSE`，`package.json` 声明 `"license": "MIT"`。
 - `package.json` 已配置真实的 `repository`、`homepage`、`bugs`；仍保留 `private: true`，阻止误发 npm。
 - 旧的本地安装归档不是公开 Release；不要把本机路径写进市场条目。
 
 ## 1. 仓库发布准备
 
 1. 仓库已创建为公开空仓库，首次推送后再添加 `dsh-plugin` topic 并核对 Issues 设置。
-2. 维护者选定许可证后，添加完整的 `LICENSE` 文件并填写准确的 SPDX `license` 字段。依赖的许可证不等于本项目许可证，不要复制依赖作者的版权归属。
+2. 仓库已包含维护者选定的 MIT `LICENSE` 与 SPDX `license` 字段；如更换许可证，需同时更新文本、字段和文档。
 3. 确认 `.gitignore` 生效：不要上传 `node_modules/`、`.npmrc`、环境文件、测活数据或旧 `.tgz`。
 4. 本地 Git 已初始化；推送前检查提交内容，仅包含项目源码、锁文件、文档、测试与维护配置。
 
@@ -68,7 +68,7 @@ PR 说明应包含功能摘要、实际测试的 DSH 版本、安装方式和验
 仅在维护者明确准备发布时执行：
 
 1. 确认包名可用且账号有发布权限；不要把 token 写进仓库。
-2. 完成真实 repository、homepage、bugs、license 和 LICENSE。
+2. 确认 package.json 的 repository、homepage、bugs、license 与 LICENSE 均准确。
 3. 更新版本及 CHANGELOG，移除 `private: true`，按命令错误提示补齐元数据。
 4. 重新安装并验证锁文件，运行：
 

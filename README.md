@@ -16,7 +16,7 @@
 
 **渠道测活**是 DeepSeek Harness（DSH）的原生面板插件。直接使用 DSH 已注册的模型渠道，按提供商和模型勾选检测范围；新结果实时置顶，复测也会自动上移。你可以检查连通性与响应速度，也可以让不同模型画一段“鹈鹕骑自行车”的循环 SVG 动画，并排看看各自的完成情况。
 
-源码仓库：[wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health)。**项目许可证尚未确定，目前没有授予代码复用许可；正式对外复用前请等待许可证发布。**
+源码仓库：[wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health)，采用 [MIT 许可证](LICENSE)。
 
 ## 一个面板，五种观察方式
 
