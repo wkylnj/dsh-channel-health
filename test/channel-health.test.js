@@ -91,6 +91,34 @@ test('an unresponsive iterator cannot block timeouts; oversized output aborts it
   assert.equal(signal.aborted, true)
 })
 
+test('the idle guard reports a stall separately from the wall-clock deadline', async () => {
+  // Slow but never silent: finishes only if the deadline leaves room for it.
+  const steady = () => ({ async *stream() {
+    for (let index = 0; index < 15; index++) {
+      await delay(10)
+      yield text('x')
+    }
+    yield { type: 'usage', usage: { outputTokens: 15 } }
+    yield stop
+  } })
+
+  const rushed = await probeChat(steady(), { ...openCode, prompt: 'OK', timeoutMs: 80, idleTimeoutMs: 40, maxTokens: 100 })
+  assert.equal(rushed.code, 'TIMEOUT')
+
+  const patient = await probeChat(steady(), { ...openCode, prompt: 'OK', timeoutMs: 5_000, idleTimeoutMs: 60, maxTokens: 100 })
+  assert.equal(patient.ok, true)
+  assert.ok(patient.durationMs >= 140)
+
+  // Emits once, then goes silent past the idle window: a stall, not a deadline expiry.
+  const stalling = { async *stream() {
+    yield text('x')
+    await new Promise(() => {})
+  } }
+  const stalled = await probeChat(stalling, { ...openCode, prompt: 'OK', timeoutMs: 5_000, idleTimeoutMs: 40, maxTokens: 100 })
+  assert.equal(stalled.code, 'STALLED')
+  assert.equal(stalled.ok, false)
+})
+
 test('pelican XML extracts the whole nested image; rejects unsafe, truncated and empty documents', () => {
   const { svg } = inspectPelican(`Result\n\`\`\`svg\n${draw}\n\`\`\``)
   assert.equal(svg, draw.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
