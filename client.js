@@ -64,7 +64,7 @@ window.__ModuleLoader__.load({
       loadingResults: '正在读取检测状态…', waitingResults: '正在等待首批结果…',
       emptyResults: '还没有检测结果。选择模型后，点击「开始测活」。',
       search: '按渠道或模型筛选', allResults: '全部', issueResults: '有异常', noFiltered: '没有结果符合当前筛选。',
-      schedule: '计划测活', scheduleOn: '已启用', scheduleOff: '未启用', enable: '启用计划测活',
+      schedule: '计划测活', scheduleOn: '已启用', scheduleOff: '未启用', enable: '启用计划测活', disable: '关闭计划测活',
       interval: '间隔（分钟）', intervalRange: "允许 {min}–{max} 分钟。",
       scope: '执行范围', scopeAll: '全部当前及未来模型', scopeSelected: '指定模型',
       copyManual: '使用手动选择', nextRun: '下次执行', noNextRun: '待安排',
@@ -127,7 +127,7 @@ window.__ModuleLoader__.load({
       loadingResults: 'Loading probe status…', waitingResults: 'Waiting for the first results…',
       emptyResults: 'No results yet. Select models, then choose Run probe.',
       search: 'Filter by channel or model', allResults: 'All', issueResults: 'Issues', noFiltered: 'No results match the filters.',
-      schedule: 'Scheduled probes', scheduleOn: 'Enabled', scheduleOff: 'Disabled', enable: 'Enable scheduled probes',
+      schedule: 'Scheduled probes', scheduleOn: 'Enabled', scheduleOff: 'Disabled', enable: 'Enable scheduled probes', disable: 'Turn off scheduled probes',
       interval: 'Interval (minutes)', intervalRange: "Allowed range: {min}–{max} minutes.",
       scope: 'Run on', scopeAll: 'All current and future models', scopeSelected: 'Specific models',
       copyManual: 'Use manual selection', nextRun: 'Next run', noNextRun: 'Not yet scheduled',
@@ -540,6 +540,15 @@ window.__ModuleLoader__.load({
           targets: settings.scope === 'selected' ? settings.targets : [], checks: settings.checks,
         })
       }
+      // Turning the schedule off must never depend on the draft passing validation:
+      // an empty check list or an empty target set is exactly what the user clears first.
+      function disable() {
+        if (pending || !online) return
+        save({
+          enabled: false, intervalMinutes: saved.intervalMinutes, scope: saved.scope,
+          targets: saved.scope === 'selected' ? saved.targets : [], checks: saved.checks,
+        })
+      }
       return h('details', { className: 'ch-details' },
         h('summary', { className: 'ch-summary' }, t('schedule'),
           h(Pill, { tone: saved.enabled ? 'ok' : undefined }, t(saved.enabled ? 'scheduleOn' : 'scheduleOff')),
@@ -578,7 +587,10 @@ window.__ModuleLoader__.load({
           h(CheckPicker, { t, checks: settings.checks, onChange: checks => edit({ checks }) }),
           h('p', { className: 'ch-muted' }, catalog ? t('estimateRound', { count: estimate(count, settings.checks, fingerprintRequests) }) : t('estimateUnknown')),
           issue && h('p', { className: 'ch-warning' }, issue),
-          h(Button, { type: 'submit', primary: true, disabled: !online || Boolean(pending || issue) || draft === null }, t(pending === 'schedule' ? 'saving' : 'save')),
+          h('div', { className: 'ch-actions' },
+            h(Button, { type: 'submit', primary: true, disabled: !online || Boolean(pending || issue) || draft === null }, t(pending === 'schedule' ? 'saving' : 'save')),
+            saved.enabled && h(Button, { disabled: !online || Boolean(pending), onClick: disable }, t('disable')),
+          ),
           h(ActionNotice, { t, action: 'schedule', notice }),
         )),
       )
