@@ -43,9 +43,21 @@
 
 ### 安装
 
-这是一个 DSH 插件，需要在 DSH 的 Web 界面或桌面客户端中运行。
+这是一个 DSH 插件，需要在 DSH 的 Web 界面或桌面客户端中运行。三种安装方式任选其一。
 
-当前可从源码生成本地安装包：
+从 npm 安装：
+
+```sh
+dsh plugin --profile web add dsh-channel-health
+```
+
+从插件市场安装（等价于直接从仓库安装）：
+
+```sh
+dsh plugin --profile web add github:wkylnj/dsh-channel-health
+```
+
+也可以从源码自建本地安装包：
 
 ```sh
 npm ci --ignore-scripts
@@ -54,7 +66,7 @@ npm pack
 
 在 DSH 的插件管理中选择本地安装包，并提供生成的 `dsh-channel-health-<version>.tgz` 绝对路径。按宿主提示刷新界面或重启 DSH。
 
-npm 与插件市场的安装入口将在对应版本正式发布、收录后提供。源码声明 Node.js ≥ 22；目前已在 DSH `0.2.2-rc.5`、Node.js `24.19.0` 环境验证，其他宿主版本需要确认其插件 API 兼容性。
+源码声明 Node.js ≥ 22；目前已在 DSH `0.2.2-rc.5`、Node.js `24.19.0` 环境验证，其他宿主版本需要确认其插件 API 兼容性。
 
 ### 第一次检测
 

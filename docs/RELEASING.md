@@ -4,9 +4,10 @@
 
 ## 当前状态
 
-- 插件功能版本为 `0.2.3`；当前公开仓库为 [wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health)。
+- 插件版本为 `0.3.0`；公开仓库为 [wkylnj/dsh-channel-health](https://github.com/wkylnj/dsh-channel-health)。
+- 已发布到 npm，包名 `dsh-channel-health`；已被 dsh-market 收录，条目为 `data/plugins/wkylnj__dsh-channel-health.yml`。
 - 项目采用 MIT 许可证：仓库包含完整的 `LICENSE`，`package.json` 声明 `"license": "MIT"`。
-- `package.json` 已配置真实的 `repository`、`homepage`、`bugs`；仍保留 `private: true`，阻止误发 npm。
+- `package.json` 已配置真实的 `repository`、`homepage`、`bugs`；`private: true` 已在首次发布时移除，此后每次 `npm publish` 都会真实发版。
 - 旧的本地安装归档不是公开 Release；不要把本机路径写进市场条目。
 
 ## 1. 仓库发布准备
@@ -67,13 +68,13 @@ description:
 
 PR 说明应包含功能摘要、实际测试的 DSH 版本、安装方式和验证结果。审核及合并由目录维护者决定，不能保证收录时间。
 
-## 4. 以后发布 npm
+## 4. 发布 npm
 
-仅在维护者明确准备发布时执行：
+首次发布已完成，此后每次发布按以下顺序执行：
 
-1. 确认包名可用且账号有发布权限；不要把 token 写进仓库。
-2. 确认 package.json 的 repository、homepage、bugs、license 与 LICENSE 均准确。
-3. 更新版本及 CHANGELOG，移除 `private: true`，按命令错误提示补齐元数据。
+1. 确认包名 `dsh-channel-health` 仍归本账号所有，账号有发布权限；不要把 token 写进仓库。
+2. 确认 package.json 的 version、repository、homepage、bugs、license 与 LICENSE 均准确。
+3. 更新版本、`package-lock.json` 中的两处版本号和 CHANGELOG，按命令错误提示补齐元数据。
 4. 重新安装并验证锁文件，运行：
 
    ```sh
@@ -85,5 +86,6 @@ PR 说明应包含功能摘要、实际测试的 DSH 版本、安装方式和验
    ```
 
 5. 检查实际归档内容后，在维护者明确授权的账号下手动发布。`npm publish --dry-run` 只是演练，不算发布完成。
+6. 发布后把 `npm pack` 生成的 `.tgz` 上传到 GitHub Release 的 Assets，并打上对应 tag。
 
-`npm run release:check` 会拒绝缺失公共仓库、许可证或仍为 private 的包。这是预期护栏，不妨碍当前开发与本地安装。仓库没有自动 npm 发布任务，也不需要在 CI 添加 npm token。
+已发布的 npm 版本无法撤回，只能 `npm deprecate` 标注；发布前务必核对版本号与包内容。仓库没有自动 npm 发布任务，也不需要在 CI 添加 npm token。

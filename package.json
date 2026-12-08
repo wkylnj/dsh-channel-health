@@ -1,7 +1,6 @@
 {
   "name": "dsh-channel-health",
-  "version": "0.2.3",
-  "private": true,
+  "version": "0.3.0",
   "type": "module",
   "description": "Measure DSH model availability, first-token latency, output speed, lmfpd fingerprints and animated pelican SVGs.",
   "license": "MIT",

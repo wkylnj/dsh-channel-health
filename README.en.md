@@ -28,9 +28,21 @@ Qoder, Trae and WorkBuddy provider families are excluded by default. OpenCode is
 
 ## Install and run
 
-This package runs as a DSH plugin, rather than a standalone CLI.
+This package runs as a DSH plugin, rather than a standalone CLI. Pick one of the three installation paths.
 
-Build a local installation archive from this checkout:
+From npm:
+
+```sh
+dsh plugin --profile web add dsh-channel-health
+```
+
+From the plugin market (equivalent to installing straight from the repository):
+
+```sh
+dsh plugin --profile web add github:wkylnj/dsh-channel-health
+```
+
+Or build a local installation archive from this checkout:
 
 ```sh
 npm ci --ignore-scripts
@@ -39,7 +51,7 @@ npm pack
 
 In DSH's plugin manager, choose the local-package installation option and provide the absolute path to the generated `dsh-channel-health-<version>.tgz`. Follow the host's refresh or restart instructions.
 
-npm and market installation entries will be added after publication and catalog approval. The source declares Node.js ≥ 22; the plugin has been verified on DSH `0.2.2-rc.5` with Node.js `24.19.0`. Other host versions require compatible plugin APIs.
+The source declares Node.js ≥ 22; the plugin has been verified on DSH `0.2.2-rc.5` with Node.js `24.19.0`. Other host versions require compatible plugin APIs.
 
 1. Open the **Channel health** panel in the sidebar.
 2. Select models and start with **Liveness** and **First response**.
